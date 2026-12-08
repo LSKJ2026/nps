@@ -1,0 +1,19 @@
+# Linux VPS only. NPS already uses host networking in docker-compose-nps.yml.
+services:
+  npc-vps-egress:
+    build:
+      context: .
+      dockerfile: Dockerfile.npc
+      args:
+        GOPROXY: ${GOPROXY:-https://goproxy.cn,direct}
+    image: npc-local:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      VPS_NPS_BRIDGE_ADDR: ${VPS_NPS_BRIDGE_ADDR:?Set actual NPS bridge address}
+      VPS_NPC_VKEY: ${VPS_NPC_VKEY:?Set independent private client vkey}
+    command:
+      - -config=/conf/npc.conf
+      - -log_level=3
+    volumes:
+      - ./deploy/vps-egress/npc.conf:/conf/npc.conf:ro

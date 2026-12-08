@@ -1,0 +1,20 @@
+# Replace both credentials with the NEW vps-egress client Basic credentials.
+# Planned port: verify availability on VPS before creating the tunnel.
+proxies:
+  - name: VPS-egress
+    type: socks5
+    server: 47.251.105.194
+    port: 10809
+    username: "REPLACE_WITH_VPS_BASIC_USERNAME"
+    password: "REPLACE_WITH_VPS_BASIC_PASSWORD"
+    udp: false
+
+proxy-groups:
+  - name: VPS出口
+    type: select
+    proxies:
+      - VPS-egress
+      - DIRECT
+
+rules:
+  - MATCH,VPS出口

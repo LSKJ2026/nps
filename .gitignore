@@ -1,3 +1,7 @@
 .idea
 nps
 npc
+
+# Local VPS credentials and deployment state
+/deploy/vps-egress/.env
+/deploy/vps-egress/*.local.*

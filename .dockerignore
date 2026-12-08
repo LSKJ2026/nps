@@ -1,0 +1,5 @@
+# Keep local credentials out of Docker build contexts and builder layers.
+.git
+**/.env
+**/*.local.*
+**/__pycache__
